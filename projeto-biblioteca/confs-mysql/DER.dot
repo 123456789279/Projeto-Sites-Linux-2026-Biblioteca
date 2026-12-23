@@ -1,0 +1,37 @@
+digraph DER {
+    rankdir=LR;
+    graph [label="PROJETO BIBLIOTECA - IFRN",
+           labelloc=t,
+           fontsize=20,
+           fontname="Arial"];
+
+    node [shape=plain, fontname="Arial"];
+
+    autores [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8">
+            <TR><TD BGCOLOR="lightblue" COLSPAN="2"><B>autores</B></TD></TR>
+            <TR><TD><B>PK</B></TD><TD ALIGN="LEFT">id_autor INT</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">nome VARCHAR(150)</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">nacionalidade VARCHAR(150)</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">data_nascimento DATE</TD></TR>
+        </TABLE>
+    >];
+    
+    livros [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8">
+            <TR><TD BGCOLOR="lightgreen" COLSPAN="2"><B>LIVROS</B></TD></TR>
+            <TR><TD><B>PK</B></TD><TD ALIGN="LEFT">id_livro INT</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">titulo VARCHAR(200)</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">isbn VARCHAR(20) UNIQUE</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">ano_publicacao SMALLINT UNSIGNED</TD></TR>
+            <TR><TD><B>FK</B></TD><TD ALIGN="LEFT">id_autor INT</TD></TR>
+        </TABLE>
+    >];
+
+    autores -> livros [
+        label="1 : N",
+        fontsize=14,
+        fontname="Arial",
+        arrowhead=vee
+    ];
+}
